@@ -1,0 +1,345 @@
+{
+  "version": "3.0",
+  "character": "Occamy 青羽大小姐",
+  "renderer": "poses",
+  "model3_url": null,
+  "preview": "preview.png",
+  "poses": {
+    "default": "poses/default.png",
+    "greeting": "poses/greeting.png",
+    "explaining": "poses/explaining.png",
+    "thinking": "poses/thinking.png",
+    "proud-wink": "poses/proud-wink.png",
+    "reading": "poses/reading.png",
+    "surprised": "poses/surprised.png",
+    "shy": "poses/shy.png",
+    "closed-eye-smile": "poses/closed-eye-smile.png",
+    "pouting": "poses/pouting.png",
+    "tea": "poses/tea.png"
+  },
+  "credits": "CREDITS.md",
+  "poseMetadata": {
+    "default": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 15,
+        "width": 1183,
+        "height": 1263
+      }
+    },
+    "greeting": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 11,
+        "width": 1183,
+        "height": 1273
+      }
+    },
+    "explaining": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 27,
+        "y": 13,
+        "width": 1162,
+        "height": 1285
+      }
+    },
+    "thinking": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1165,
+        "height": 1294
+      }
+    },
+    "proud-wink": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 31,
+        "y": 11,
+        "width": 1157,
+        "height": 1293
+      }
+    },
+    "reading": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 64,
+        "y": 8,
+        "width": 1086,
+        "height": 1291
+      }
+    },
+    "surprised": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1188,
+        "height": 1312
+      }
+    },
+    "shy": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1169,
+        "height": 1283
+      }
+    },
+    "closed-eye-smile": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 12,
+        "width": 1186,
+        "height": 1280
+      }
+    },
+    "pouting": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 31,
+        "y": 0,
+        "width": 1138,
+        "height": 1296
+      }
+    },
+    "tea": {
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 12,
+        "width": 1188,
+        "height": 1282
+      }
+    }
+  },
+  "assets": [
+    {
+      "pose": "default",
+      "source": "characters/occamy-default.png",
+      "source_sha256": "f930b901db241ad445fa63eea4ea04c64a77278e3db1b94a30ba4213b7f830fb",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/default.png",
+      "webp_sha256": "f930b901db241ad445fa63eea4ea04c64a77278e3db1b94a30ba4213b7f830fb",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2077583
+    },
+    {
+      "pose": "greeting",
+      "source": "characters/occamy-greeting.png",
+      "source_sha256": "5bbf9fa7c8b3be9e3bff9b93b7e2ab6d78daa09fbbbcccfb3171ba6edd23da48",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/greeting.png",
+      "webp_sha256": "5bbf9fa7c8b3be9e3bff9b93b7e2ab6d78daa09fbbbcccfb3171ba6edd23da48",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2078649
+    },
+    {
+      "pose": "explaining",
+      "source": "characters/occamy-explaining.png",
+      "source_sha256": "04dc6c3dcbbcd5d75d6b0f1ec779beea5736b3d09dac9b124fed176e7ef3781f",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/explaining.png",
+      "webp_sha256": "04dc6c3dcbbcd5d75d6b0f1ec779beea5736b3d09dac9b124fed176e7ef3781f",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2127627
+    },
+    {
+      "pose": "thinking",
+      "source": "characters/occamy-thinking.png",
+      "source_sha256": "ac4fef0107262d8b6f680d7032aa9b5fd1a8a5a2930862b6c3594abc4364ff81",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/thinking.png",
+      "webp_sha256": "ac4fef0107262d8b6f680d7032aa9b5fd1a8a5a2930862b6c3594abc4364ff81",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 1985686
+    },
+    {
+      "pose": "proud-wink",
+      "source": "characters/occamy-proud-wink.png",
+      "source_sha256": "ad36ce7783994db747175cda38c9028f6c79336234b7f36b216ae4e04cb3f677",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/proud-wink.png",
+      "webp_sha256": "ad36ce7783994db747175cda38c9028f6c79336234b7f36b216ae4e04cb3f677",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2109703
+    },
+    {
+      "pose": "reading",
+      "source": "characters/occamy-reading.png",
+      "source_sha256": "25dab9fd82611a2deba61eb322fa9e602128ad9ddf29811a679d5184d2bfa355",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/reading.png",
+      "webp_sha256": "25dab9fd82611a2deba61eb322fa9e602128ad9ddf29811a679d5184d2bfa355",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 1984411
+    },
+    {
+      "pose": "surprised",
+      "source": "characters/occamy-surprised.png",
+      "source_sha256": "ebf1f4edb6a8127a3c192814913a85da44021faec389f08034ffaad2474ab3bb",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/surprised.png",
+      "webp_sha256": "ebf1f4edb6a8127a3c192814913a85da44021faec389f08034ffaad2474ab3bb",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2091254
+    },
+    {
+      "pose": "shy",
+      "source": "characters/occamy-shy.png",
+      "source_sha256": "d4be60baa596f732f0e88263242d7b820ffe6a1336fc60003daf06134d86b6f9",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/shy.png",
+      "webp_sha256": "d4be60baa596f732f0e88263242d7b820ffe6a1336fc60003daf06134d86b6f9",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2024812
+    },
+    {
+      "pose": "closed-eye-smile",
+      "source": "characters/occamy-closed-eye-smile.png",
+      "source_sha256": "61d34c691279da3f99e7b5542b8c595535926e216136c39389e3998b60acb17b",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/closed-eye-smile.png",
+      "webp_sha256": "61d34c691279da3f99e7b5542b8c595535926e216136c39389e3998b60acb17b",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2056520
+    },
+    {
+      "pose": "pouting",
+      "source": "characters/occamy-pouting.png",
+      "source_sha256": "fb1287c6b614e578bc27fcecef1ea68d068b06187db39bbf2297e242966b7f2d",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/pouting.png",
+      "webp_sha256": "fb1287c6b614e578bc27fcecef1ea68d068b06187db39bbf2297e242966b7f2d",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 1981000
+    },
+    {
+      "pose": "tea",
+      "source": "characters/occamy-tea.png",
+      "source_sha256": "875847fd784f676b523d78fbf29a527dff3c9ea2f438bc82046a515096a1d68b",
+      "source_size": [
+        1199,
+        1312
+      ],
+      "webp": "poses/tea.png",
+      "webp_sha256": "875847fd784f676b523d78fbf29a527dff3c9ea2f438bc82046a515096a1d68b",
+      "webp_size": [
+        1199,
+        1312
+      ],
+      "bytes": 2090454
+    }
+  ],
+  "previewRecord": {
+    "path": "preview.png",
+    "size": [
+      720,
+      788
+    ],
+    "bytes": 846007,
+    "sha256": "b188bca99aede1dd6ec9fb8b33a572de1e51c5d7c3e17821444b62cf362b6255"
+  },
+  "continuousLipSync": false,
+  "assetFormat": "png",
+  "assetScale": 1
+}

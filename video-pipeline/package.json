@@ -1,0 +1,18 @@
+{
+  "name": "daily-video",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/plan.test.js tests/runtime.test.js tests/shared.test.js",
+    "test:python": "python -m unittest discover -s tests -p test_*.py -v"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "ws": "^8.23.0"
+  }
+}

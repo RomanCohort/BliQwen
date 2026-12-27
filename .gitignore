@@ -1,0 +1,35 @@
+# Secrets / runtime credentials
+**/config.json
+**/.review_env
+**/cookies.txt
+**/cookies.txt.master
+**/data/local_credentials.json
+**/.deepseek_key
+**/.env
+**/.env.*
+
+# Runtime data / logs / caches
+**/data/
+**/logs/
+**/state/
+**/out/
+**/reports/
+**/figs/
+**/frames/
+**/audio/
+**/artifacts/
+**/tmp/
+**/backups/
+**/docling-models/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/*.log
+**/*.bak*
+**/*.prepared
+**/*.b64
+**/*.zip
+**/*.ps1.bak*
+
+_aux/
