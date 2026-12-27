@@ -33,3 +33,4 @@
 **/*.ps1.bak*
 
 _aux/
+scripts/

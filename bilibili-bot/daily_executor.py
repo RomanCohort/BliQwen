@@ -3,7 +3,7 @@
 
 分工（写死，不靠模型自觉）:
   occamy  -> 只允许动 shared.yaml 的 voice 段 + 写策略笔记
-  qwen4   -> 只允许在 C:/dev/wenZhao-work 内写代码/模板草稿
+  qwen4   -> 只允许在 DEV_WORK_DIR 内写代码/模板草稿
 
 用法:
     .venv/bin/python daily_executor.py            # 执行今天的 tasks
@@ -23,10 +23,15 @@ TASK_DIR = os.path.join(ROOT, "data", "daily_review", "tasks")
 EXEC_DIR = os.path.join(ROOT, "data", "daily_review", "executed")
 NOTE_DIR = os.path.join(ROOT, "data", "daily_review", "notes")
 
+DEV_SSH_HOST = os.environ.get("DEV_SSH_HOST", "dev@127.0.0.1")
+DEV_SSH_PORT = os.environ.get("DEV_SSH_PORT", "2222")
 DEV_SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
-           "-p", "2222", "dev@127.0.0.1"]
-DEV_AGENT_DIR = "C:/dev/daily-agent"
-DEV_HEAT_JOB = "C:/dev/coral-video-heat"
+           "-p", DEV_SSH_PORT, DEV_SSH_HOST]
+DEV_AGENT_DIR = os.environ.get("DEV_AGENT_DIR") or os.path.join(ROOT, "..", "daily-agent")
+DEV_HEAT_JOB = os.environ.get("DEV_HEAT_JOB") or os.path.join(ROOT, "..", "coral-video-heat")
+DEV_WORK_DIR = os.environ.get("DEV_WORK_DIR") or os.path.join(ROOT, "..", "wenZhao-work")
+DEV_PYTHON = os.environ.get("DEV_PYTHON") or "python"
+DEV_PI_BIN = os.environ.get("DEV_PI_BIN") or "pi"
 
 def load_coral_strategy():
     """取开发机 CORAL 最新最优评论策略（heat job 的 attempts 最高分）。"""
@@ -48,22 +53,22 @@ TARGETS = {
         "model": "dev-occamy/occamy",
         "tools": "read,write,edit",
         "allowed": [
-            "C:/Users/dev/WeChat-Oracle/data/personas/shared.yaml 的 voice 段",
-            "C:/dev/daily-agent/notes/ 下的策略笔记",
+            os.environ.get("DEV_PERSONAS_FILE", "<DEV_PERSONAS_FILE>") + " 的 voice 段",
+            os.path.join(DEV_AGENT_DIR, "notes") + " 下的策略笔记",
         ],
         "forbidden": [
             "shared.yaml 的 identity / knows_about / avoid / source 段",
             "任何 .env / 密钥文件",
-            "C:/opt 或服务器上的文件",
+            "开发机 /opt 或服务器上的文件",
         ],
     },
     "qwen4": {
         "model": "dev-wenzhao/qwen4-35b-a3b-ud-q4_k_xl",
         "tools": "read,write,edit,bash",
         "allowed": [
-            "C:/dev/wenZhao-work/ 下的新文件",
-            "C:/dev/daily-agent/notes/ 下的设计笔记",
-            "C:/qwen-api/daily-video/remotion-next-20261129 的源文件"
+            os.environ.get("DEV_WORK_DIR", "<DEV_WORK_DIR>") + " 下的新文件",
+            os.path.join(DEV_AGENT_DIR, "notes") + " 下的设计笔记",
+            os.path.join(PIPELINE_DIR) + " 的源文件"
             "（production.py / prepare.mjs / render.mjs / align.py，必须先备份）",
         ],
         "forbidden": [
@@ -74,7 +79,7 @@ TARGETS = {
 }
 
 # 视频管线路径，qwen4 改它之前 executor 会自动备份
-PIPELINE_DIR = "C:/qwen-api/daily-video/remotion-next-20261129"
+PIPELINE_DIR = os.environ.get("PIPELINE_DIR") or os.path.join(ROOT, "..", "video-pipeline", "remotion-next-20261129")
 
 
 def _mkdirs() -> None:
@@ -141,16 +146,19 @@ def backup_shared_yaml() -> str:
     """改人设前先备份，返回备份路径（失败返回空串）。"""
     import datetime as _dt
     ts = _dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    bak = ("C:/Users/dev/WeChat-Oracle/data/personas/shared.yaml.bak-daily-" + ts)
+    personas = os.environ.get("DEV_PERSONAS_FILE", "")
+    if not personas:
+        return ""
+    bak = (personas + ".bak-daily-" + ts)
     script = ("import shutil, os, sys\\n"
-              "src = 'C:/Users/dev/WeChat-Oracle/data/personas/shared.yaml'\\n"
-              "dst = '%s'\\n"
+              "src = %r\\n"
+              "dst = %r\\n"
               "if os.path.exists(src):\\n"
               "    shutil.copy2(src, dst)\\n"
-              "    print(dst)\\n" % bak)
+              "    print(dst)\\n" % (personas, bak))
     import base64 as _b64
     enc = _b64.b64encode(script.encode()).decode()
-    cmd = ('C:/Python313/python.exe -c "import base64;exec(base64.b64decode(\'%s\').decode())"'
+    cmd = ('%s -c "import base64;exec(base64.b64decode(\'%s\').decode())"' % DEV_PYTHON
            % enc)
     try:
         r = subprocess.run(DEV_SSH + [cmd], capture_output=True, text=True,
@@ -177,7 +185,7 @@ def backup_pipeline(date_str: str) -> str:
         "print('BACKUP', dst, n)\n"
     ) % (PIPELINE_DIR, date_str)
     enc = _b64.b64encode(script.encode()).decode()
-    cmd = ('C:/Python313/python.exe -c "import base64;exec(base64.b64decode(\'%s\').decode())"'
+    cmd = ('%s -c "import base64;exec(base64.b64decode(\'%s\').decode())"' % DEV_PYTHON
            % enc)
     try:
         r = subprocess.run(DEV_SSH + [cmd], capture_output=True, text=True,
@@ -189,12 +197,12 @@ def backup_pipeline(date_str: str) -> str:
 
 PIPELINE_VERIFY = '''
 import subprocess, os, sys
-src = "C:/qwen-api/daily-video/remotion-next-20261129"
+src = PIPELINE_DIR
 ok = True
 for f in ("production.py", "align.py"):
     p = os.path.join(src, f)
     if os.path.exists(p):
-        r = subprocess.run(["C:/Python313/python.exe", "-m", "py_compile", p],
+        r = subprocess.run([DEV_PYTHON, "-m", "py_compile", p],
                            capture_output=True, text=True)
         print("PIPE", "OK" if r.returncode == 0 else "FAIL", f)
         if r.returncode:
@@ -215,7 +223,7 @@ sys.exit(0 if ok else 2)
 def verify_pipeline() -> dict:
     import base64 as _b64
     enc = _b64.b64encode(PIPELINE_VERIFY.encode()).decode()
-    cmd = ("C:/Python313/python.exe -c \"import base64;exec(base64.b64decode('%s').decode())\""
+    cmd = ("%s -c \"import base64;exec(base64.b64decode('%s').decode())\"" % DEV_PYTHON
            % enc)
     try:
         r = subprocess.run(DEV_SSH + [cmd], capture_output=True, text=True,
@@ -232,18 +240,18 @@ def push_and_run(date_str: str, target: str, task_md: str) -> dict:
     # 1) 确保目录存在并写入任务文件（base64 避免引号问题）
     import base64
     b64 = base64.b64encode(task_md.encode("utf-8")).decode()
-    cmd = ("mkdir C:\\dev\\daily-agent\\tasks 2>nul & "
-           "mkdir C:\\dev\\daily-agent\\notes 2>nul & "
+    cmd = ("mkdir \"" + DEV_AGENT_DIR + "\\tasks\" 2>nul & "
+           "mkdir \"" + DEV_AGENT_DIR + "\\notes\" 2>nul & "
            "powershell -NoProfile -Command \"[IO.File]::WriteAllBytes('%s', [Convert]::FromBase64String('%s'))\""
            % (remote_task, b64))
     subprocess.run(DEV_SSH + [cmd], capture_output=True, text=True, timeout=60)
     # 2) 调 pi
     prompt = ("读 %s 并严格执行里面的任务。只做允许的事，越界即失败。"
               % remote_task)
-    pi_cmd = ("cd /d C:\\dev\\daily-agent && C:\\dev\\pi-1.8.0\\pi.exe "
+    pi_cmd = ("cd /d \"" + DEV_AGENT_DIR + "\" && \"" + DEV_PI_BIN + "\" "
               "--no-skills --model %s --tools %s "
-              "--session-dir C:\\dev\\daily-agent\\.pi-sessions "
-              "--append-system-prompt C:\\dev\\daily-agent\\INFRA.md -p \"%s\""
+              "--session-dir \"" + os.path.join(DEV_AGENT_DIR, ".pi-sessions") + "\" "
+              "--append-system-prompt \"" + os.path.join(DEV_AGENT_DIR, "INFRA.md") + "\" -p \"%s\""
               % (cfg["model"], cfg.get("tools", "read,write,edit"), prompt))
     try:
         r = subprocess.run(DEV_SSH + [pi_cmd], capture_output=True, text=True,
@@ -258,7 +266,7 @@ def push_and_run(date_str: str, target: str, task_md: str) -> dict:
 
 VERIFY_SCRIPT = '''
 import os, glob, subprocess, time, sys
-d = "C:/dev/wenZhao-work"
+d = DEV_WORK_DIR
 cutoff = time.time() - 1200
 files = sorted([p for p in glob.glob(d + "/*.py") if os.path.getmtime(p) > cutoff])
 if not files:
@@ -266,7 +274,7 @@ if not files:
     sys.exit(0)
 ok = True
 for p in files:
-    r = subprocess.run(["C:/Python313/python.exe", p], capture_output=True,
+    r = subprocess.run([DEV_PYTHON, p], capture_output=True,
                        text=True, timeout=120, encoding="utf-8", errors="replace")
     status = "OK" if r.returncode == 0 else "FAIL"
     if r.returncode != 0:
@@ -282,7 +290,7 @@ def verify_outputs() -> dict:
     """跑 qwen4 新产出的 .py 自测，返回验证结果。"""
     import base64
     enc = base64.b64encode(VERIFY_SCRIPT.encode()).decode()
-    cmd = ("C:/Python313/python.exe -c \"import base64;exec(base64.b64decode('%s').decode())\""
+    cmd = ("%s -c \"import base64;exec(base64.b64decode('%s').decode())\"" % DEV_PYTHON
            % enc)
     try:
         r = subprocess.run(DEV_SSH + [cmd], capture_output=True, text=True,
@@ -355,7 +363,7 @@ def main() -> int:
                 # 验证不过立即回滚到稳定版
                 try:
                     rb = subprocess.run(
-                        DEV_SSH + ["C:/Python313/python.exe C:/dev/pipeline_guard.py --rollback"],
+                        DEV_SSH + [DEV_PYTHON + " " + os.path.join(ROOT, "..", "pipeline_guard.py") + " --rollback"],
                         capture_output=True, text=True, timeout=120,
                         encoding="utf-8", errors="replace")
                     print("-> 已回滚管线：%s" % ((rb.stdout or "").strip())[:200])

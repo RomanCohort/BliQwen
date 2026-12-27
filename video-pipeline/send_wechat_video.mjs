@@ -16,13 +16,13 @@ const aeskey = key.toString("hex");
 const filesize = Math.ceil((file.length + 1) / 16) * 16;
 const sshArgs = [
   "-o","BatchMode=yes","-o","StrictHostKeyChecking=accept-new",
-  "-o","UserKnownHostsFile=C:/ProgramData/qwen-tunnel/known_hosts",
-  "-o","ConnectTimeout=20","-i","C:/ProgramData/qwen-tunnel/id_ed25519",
-  "root@47.79.124.117",
+  "-o","UserKnownHostsFile=" + (process.env.DAILY_VIDEO_SSH_KNOWN_HOSTS || ""),
+  "-o","ConnectTimeout=20","-i",process.env.DAILY_VIDEO_SSH_KEY || "",
+  process.env.DAILY_VIDEO_SERVER || "root@127.0.0.1",
 ];
 const remote = mode =>
   "NODE_OPTIONS='--dns-result-order=ipv4first --no-network-family-autoselection' " +
-  "node /opt/wechat-bridge/video-transfer.mjs " + mode;
+  "node '" + (process.env.WECHAT_BRIDGE_SCRIPT || "") + "' " + mode;
 function serverCall(mode, payload) {
   // Windows execFileSync pipes can keep the ssh child alive even after the
   // remote command exits. Passing real file descriptors avoids that hang.
@@ -37,7 +37,7 @@ function serverCall(mode, payload) {
     inputFd = syncFs.openSync(inputPath, "r");
     outputFd = syncFs.openSync(outputPath, "w");
     errorFd = syncFs.openSync(errorPath, "w");
-    const result = spawnSync("C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+    const result = spawnSync(process.env.DAILY_VIDEO_SSH_BIN || "ssh",
       [...sshArgs, remote(mode)], {
         stdio: [inputFd, outputFd, errorFd], timeout: 60000, windowsHide: true,
       });

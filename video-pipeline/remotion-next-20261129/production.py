@@ -1013,7 +1013,7 @@ def _ace_request(path, payload=None, timeout=30):
 
 def _ace_prompt(caption, duration, seed):
 
-    """API-format ACE-Music graph, nodes copied from C:/Users/dev/ace_music_mcp.py."""
+    """API-format ACE-Music graph, nodes adapted from ace_music_mcp.py."""
 
     return {
 
@@ -1319,7 +1319,7 @@ def render_round(folder, request, adopt_legacy):
 
         run_stage([APP/'.venv'/'Scripts'/'python.exe', '-X', 'utf8', APP/'align.py', job, pending,
 
-                   '--model', Path(r'C:\transdub\models\faster-whisper-large-v3-turbo')], folder, 'alignment')
+                   '--model', Path(os.environ.get('WHISPER_MODEL', str(ROOT.parent / 'models' / 'faster-whisper-large-v3-turbo')))], folder, 'alignment')
 
         read_json(pending)
 

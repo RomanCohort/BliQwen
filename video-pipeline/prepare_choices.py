@@ -1,7 +1,8 @@
+import paths
 import json
 from pathlib import Path
 
-root = Path(r"C:\qwen-api\daily-video")
+root = paths.ROOT
 text = (root / "logs" / "2026-11-17.log").read_text(encoding="utf-8")
 print("LOG_HAS_VIDEO_ID=" + str("WECHAT_VIDEO_SENT weixin-mcp:1794911911683-a2d4ceec" in text))
 print("LOG_HAS_PATH_ID=" + str("WECHAT_PATH_SENT weixin-mcp:1794911912310-b876e124" in text))

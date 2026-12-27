@@ -5,14 +5,17 @@ Flow: paper keywords/title/summary -> Qwen4 (8095 via 8096) with skill_rules.txt
 Returns '' on any failure so the caller can fall back to its legacy template.
 """
 import json
+import os
 import re
 import time
 import urllib.request
+from pathlib import Path
 
+ROOT = Path(os.environ.get("BILI_BOT_ROOT") or Path(__file__).resolve().parent)
 OCCAMY_URL = "http://127.0.0.1:8096/v1/chat/completions"
 OCCAMY_MODEL = "qwen4"
-RULES_FILE = "/opt/bilibili-ai-bot/skill_rules.txt"
-LOG = "/opt/bilibili-ai-bot/logs/skill_prompt.log"
+RULES_FILE = os.environ.get("SKILL_RULES_FILE") or str(ROOT / "skill_rules.txt")
+LOG = os.environ.get("SKILL_LOG_FILE") or str(ROOT / "logs" / "skill_prompt.log")
 
 BANNED = ("masterpiece", "best quality", "8k", "ultra detailed", "cinematic",
           "dramatic lighting", "film grain", "paper fibre", "offset ink",

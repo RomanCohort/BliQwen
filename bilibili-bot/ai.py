@@ -205,8 +205,8 @@ def _make_or_client():
 # 本地 ONNX 版 BGE（和 character_chat 同一个模型，24MB 量化版）
 # 服务器只有 896MB 内存，装不起 torch；onnxruntime 跑同一个模型实测约 47MB、单条 9ms。
 # 优先级：本地 -> API（配了 SILICON_API_KEY 才走）。本地不可用时自动退回原来的兜底。
-_DEFAULT_EMBED_ONNX = "/opt/character_chat/models/bge-small-zh-v1.5/onnx/model_quantized.onnx"
-_DEFAULT_EMBED_TOK = "/opt/character_chat/models/bge-small-zh-v1.5/tokenizer.json"
+_DEFAULT_EMBED_ONNX = os.environ.get("BILI_EMBED_ONNX") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "embedding", "model_quantized.onnx")
+_DEFAULT_EMBED_TOK = os.environ.get("BILI_EMBED_TOKENIZER") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "embedding", "tokenizer.json")
 _local_embedder = None
 _local_embedder_failed = False
 

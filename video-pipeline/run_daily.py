@@ -13,19 +13,18 @@ import time
 from datetime import date, datetime, time as wall_time
 
 import manifest_io
+import paths
 
-ROOT = r"C:\qwen-api\daily-video"
+ROOT = str(paths.ROOT)
 STATE = os.path.join(ROOT, "state")
 LOGS = os.path.join(ROOT, "logs")
 OUT = os.path.join(ROOT, "out")
-PY = r"C:/ana/envs/ocrgpu/python.exe"
+PY = paths.PYTHON
 FFMPEG = os.path.join(ROOT, "node_modules", "@ffmpeg-installer", "win32-x64", "ffmpeg.exe")
-SERVER = "root@47.79.124.117"
-SSH_KEY = r"C:\ProgramData\qwen-tunnel\id_ed25519"
-SSH = ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=accept-new",
-       "-o", "ConnectTimeout=20", "-i", SSH_KEY, SERVER]
-SCP = ["scp", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=accept-new",
-       "-o", "ConnectTimeout=20", "-i", SSH_KEY]
+SERVER = paths.SERVER
+SSH_KEY = paths.SSH_KEY
+SSH = [paths.SSH_BIN] + paths.ssh_args(SERVER, SSH_KEY)
+SCP = [paths.SCP_BIN] + paths.ssh_args(SERVER, SSH_KEY)
 # 服务器 5:10 / 10:25 同步时写的主副本；上传 403 时纯本地恢复，
 # 不依赖开发机->服务器 22 端口（该链路被爆破挤占，实测超时）。
 COOKIE_FILE = os.path.join(ROOT, "cookies.txt")
@@ -52,7 +51,7 @@ def alert(stage, reason):
         log("WARN failure notice raised: %s: %s" % (type(exc).__name__, exc))
         body = "%s\n\n%s" % (stage, reason)
     try:
-        sys.path.insert(0, r"C:\qwen-api")
+        sys.path.insert(0, paths.MAIL_NOTIFY_DIR)
         import mail_notify
 
         message_id = mail_notify.send("[每日视频失败] %s" % stage, body, [])
@@ -116,7 +115,7 @@ def generate():
     items = []
     batch = None
     for attempt in range(1, 7):
-        r = subprocess.run(SCP + ["%s:/opt/arxiv-push/daily.json" % SERVER, paper],
+        r = subprocess.run(SCP + [paths.ARXIV_DAILY_FILE, paper],
                            capture_output=True, text=True, timeout=180)
         if r.returncode != 0 or not os.path.exists(paper):
             log("SYNC attempt=%s failed: %s" % (attempt, (r.stderr or "")[:160]))
@@ -269,7 +268,7 @@ def send_email(prepared, journal, day):
     if not os.path.isfile(video) or prepared.get("director", {}).get("pass") is not True:
         log("ABORT: the approved attachment is missing")
         return 1
-    sys.path.insert(0, r"C:\qwen-api")
+    sys.path.insert(0, paths.MAIL_NOTIFY_DIR)
     import mail_notify
     paper = prepared["paper"]
     subject = f"计算生物学日报 {batch} · {paper['arxiv_id']}"

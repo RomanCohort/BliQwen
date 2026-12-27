@@ -4,8 +4,9 @@ import re
 import traceback
 from pathlib import Path
 from datetime import date, datetime
+import paths
 
-ROOT = Path(r"C:\qwen-api\daily-video")
+ROOT = paths.ROOT
 PREV = {
     "paper": "2504.17878",
     "pdf_sha": "1E5888F2F79D889BDF787D2F1250972628EC972D2937C33E46827D22B2F10523",

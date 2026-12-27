@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """arXiv 日报动态。
 
-读 /opt/arxiv-push 产出的 daily.json（每天 08:06 由 arxiv-push.timer 更新），
+读外部 arxiv-push 产出的 daily.json（路径由 ARXIV_DAILY_FILE 指定），
 把当天选中的那篇论文写成一条 B站动态发出去。
 
 只用 daily.json 里的真实字段（标题、作者、分类、summary_zh、abs_url），
@@ -21,7 +21,7 @@ import mirror_watch as mw
 
 STATE_FILE = os.path.join(BASE_DIR, "data", "arxiv_dynamic_log.json")
 LOG_FILE = os.path.join(BASE_DIR, "data", "logs", "arxiv_dynamic.log")
-DEFAULT_DAILY_FILE = "/opt/arxiv-push/daily.json"
+DEFAULT_DAILY_FILE = os.environ.get("ARXIV_DAILY_FILE") or "/opt/arxiv-push/daily.json"
 DEFAULT_SITE_URL = "https://www.romancohort.cloud"
 SUMMARY_MAX = 260
 

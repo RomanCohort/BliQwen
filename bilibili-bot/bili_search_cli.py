@@ -4,7 +4,7 @@
 用法: python3 bili_search_cli.py "<关键词>" [条数]
 输出: 一行 JSON {"items":[{title,author,play,url,pubdate,desc}...]} 或 {"error": "..."}
 
-复用 /opt/bilibili-ai-bot 的登录 Cookie；补 buvid3 + wbi 签名绕 412 风控。
+复用项目根目录的登录 Cookie；补 buvid3 + wbi 签名绕 412 风控。
 """
 import hashlib
 import json
@@ -14,7 +14,7 @@ import time
 import urllib.parse
 import urllib.request
 
-sys.path.insert(0, "/opt/bilibili-ai-bot")
+sys.path.insert(0, os.environ.get("BILI_BOT_ROOT") or os.path.dirname(os.path.abspath(__file__)))
 from config import SESSDATA, BILI_JCT, DEDE_USER_ID  # noqa: E402
 
 WBI_API = "https://api.bilibili.com/x/web-interface/wbi/search/type"

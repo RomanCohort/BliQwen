@@ -6,6 +6,7 @@ Reads only artifacts the pipeline already writes (log, manifest, lock, assets)
 and never mutates anything. Designed to answer "did today work, and if not at
 which step" without opening the raw log.
 """
+import paths
 import io
 import json
 import os
@@ -13,7 +14,7 @@ import re
 import sys
 from datetime import date, datetime
 
-ROOT = r"C:\qwen-api\daily-video"
+ROOT = str(paths.ROOT)
 LOGS = os.path.join(ROOT, "logs")
 OUT = os.path.join(ROOT, "out")
 STATE = os.path.join(ROOT, "state")

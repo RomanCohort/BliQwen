@@ -14,7 +14,7 @@ from config import *
 
 DYNAMIC_LOG_FILE = "data/dynamic_log.json"
 PERMANENT_MEMORY_FILE = "data/permanent_memory.json"
-ARXIV_DAILY_FILE = "/opt/arxiv-push/daily.json"
+ARXIV_DAILY_FILE = os.environ.get("ARXIV_DAILY_FILE") or "/opt/arxiv-push/daily.json"
 
 
 headers = {

@@ -478,7 +478,7 @@ def analyze_global(today: dict, delta: dict, summaries: dict, prev_tasks: list[d
     L.append("## 已沉淀的评论技能")
     L.append("comment-5star skill 已整理出四种高赞句式（极端数据+拟人吐槽 / 短句评判+反问收尾 / "
              "锁定最小细节避开宏大叙事 / 划定分工抛回观众），路径 "
-             "C:/dev/daily-agent/skills/comment-5star/SKILL.md。建议时可直接引用句式。")
+             + os.environ.get("COMMENT_SKILL_FILE", "<COMMENT_SKILL_FILE>") + "。建议时可直接引用句式。")
     if prev_tasks:
         L.append("")
         L.append("## 昨天给出的建议（判断是否有效）")

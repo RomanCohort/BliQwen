@@ -128,11 +128,15 @@ bilibili-ai-bot/
 
 ### 2. 安装
 
+从本仓库的 `bilibili-bot/` 目录直接安装（无需克隆上游仓库）：
+
 ```bash
-git clone https://github.com/chenluQwQ/bilibili-ai-bot.git
-cd bilibili-ai-bot
+git clone https://github.com/RomanCohort/BliQwen.git
+cd BliQwen/bilibili-bot
 pip install -r Requirements.txt
 ```
+
+如需在 Windows 本机先做离线验收，另见 [LOCAL_DEPLOYMENT.md](LOCAL_DEPLOYMENT.md)。
 
 ### 3. 配置
 
@@ -169,7 +173,7 @@ python ai.py
 python local-chat.py
 ```
 
-访问 `http://你的IP:5000`，默认密码 `admin()`。
+访问 `http://你的IP:5000`。面板密码由首次启动生成在 `data/local_credentials.json`（已被 Git 忽略），不要使用旧文档中的默认密码。
 
 ---
 

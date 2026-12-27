@@ -94,7 +94,7 @@ _DEFAULTS = {
     "PROACTIVE_MIN_VIEWS": 10000,      # 候选视频最低播放量
     "PROACTIVE_COIN_COUNT": 5,         # 每天最多投几个币（硬上限）
     "SITE_URL": "https://www.romancohort.cloud/daily/",   # 动态末尾附的站点（每日文献页）
-    "ARXIV_DAILY_FILE": "/opt/arxiv-push/daily.json",  # arxiv-push 产出的当日论文
+    "ARXIV_DAILY_FILE": os.environ.get("ARXIV_DAILY_FILE") or "/opt/arxiv-push/daily.json",  # arxiv-push 产出的当日论文
     "ARXIV_DYNAMIC_ENABLED": True,     # 每天发一条 arXiv 日报动态
     "POTATOES_DYNAMIC_ENABLED": True,  # 每天发一条《地蛋与洋柿子》论文解读动态
     "POTATOES_BASE_URL": "https://www.romancohort.cloud/potatoes",

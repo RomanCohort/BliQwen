@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 BASE_URL = "http://127.0.0.1:8032"
-KEY_FILE = Path("/opt/comfy-api/api_key")
+KEY_FILE = Path(os.environ.get("COMFY_API_KEY_FILE") or "/opt/comfy-api/api_key")
 CACHE_DIR = Path(__file__).resolve().parent / "data" / "comment_art"
 REFERENCE_ROOT = Path(__file__).resolve().parent / 'assets' / 'comment_expressions'
 REFERENCE_MODE = 'protected-foreground-v1'

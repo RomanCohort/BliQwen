@@ -3,14 +3,14 @@ import io
 import os
 import subprocess
 
-os.chdir('/opt/bilibili-ai-bot')
+os.chdir(os.environ.get('BILI_BOT_ROOT') or os.path.dirname(os.path.abspath(__file__)))
 import config
 
 # 开发机经服务器 2222 反向隧道可达；凭据不进命令行，只走 stdin。
 DEV_SSH = ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no",
            "-o", "ConnectTimeout=15", "-p", "2222", "颜子壹@127.0.0.1"]
-DEV_PY = r"C:\ana\python.exe"
-DEV_COOKIES = r"C:\qwen-api\daily-video\cookies.txt"
+DEV_PY = os.environ.get("DEV_PYTHON") or sys.executable
+DEV_COOKIES = os.environ.get("DEV_COOKIES_FILE") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "cookies.txt")
 
 
 def _cookie_text(cfg):

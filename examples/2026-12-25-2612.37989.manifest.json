@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-25",
+  "paper": "2612.37989",
+  "title": "Higher-order Lie group solvers for protein backbone generative models",
+  "source": "arXiv:2612.37989",
+  "abs_url": "https://arxiv.org/abs/2612.37989v1",
+  "video": "daily-remotion.mp4",
+  "duration": 146.219,
+  "resolution": "1280x720",
+  "engine": {
+    "renderer": "remotion",
+    "continuous_lip_sync": false,
+    "fps": 30
+  },
+  "background": {
+    "source": "krea2",
+    "path": "assets/background.png",
+    "seed": 918309260,
+    "scene": "anime illustration of a research scene for arXiv:2612.37989, concept higher-order, group, solvers, protein, backbone, generative, flow, matching, backbones, sample, repeatedly, evaluating, inspired by Higher-order Lie group solvers for protein backbone generative models, soft cinematic lighting, no text, no watermark, no logo",
+    "paper_id": "2612.37989",
+    "pdf_sha256": "d4a7810bacdc1d515754515bb5d9e3e3bc4a1f698abc62e23151fc57e68836a6",
+    "bytes": 2900492,
+    "elapsed_s": 1247.7,
+    "qc_attempts": [
+      {
+        "seed": 918309260,
+        "ok": true,
+        "reason": "The image is a clear and well-composed illustration with no hard defects.",
+        "qc_error": null,
+        "bytes": 2900492
+      }
+    ]
+  },
+  "director": {
+    "pass": true,
+    "issues": [],
+    "notes": "分镜1-3准确概括了论文提出的高阶求解器背景、方法和优势，与摘要一致。分镜4列举的五个预训练模型及测试场（训练原样/推理退火）符合论文实验设置。分镜5-8使用的图表分别对应论文中衡量单样本误差（Figure 2）、分布质量（Figure 3/4）和可设计性（Figure 5）的实验结果，图注与旁白描述吻合。分镜9总结准确。整体逻辑清晰，证据充分。",
+    "uncovered": []
+  },
+  "checks": {
+    "subtitle_eq_voice": true,
+    "duration_ok": true,
+    "audio_present": true,
+    "resolution_ok": true,
+    "engine_ok": true,
+    "motion_ok": true
+  },
+  "alignment": {
+    "lang": "zh",
+    "backend": "gpt-sovits",
+    "aligner": "faster-whisper",
+    "similarity": [
+      0.957,
+      0.832,
+      0.832,
+      0.914,
+      0.921,
+      0.919,
+      0.872,
+      0.921,
+      0.921
+    ],
+    "staticCaptions": [],
+    "skippedAnchors": []
+  },
+  "review_frames": {
+    "s01": 230,
+    "s05": 2030,
+    "s09": 4160
+  },
+  "published": false,
+  "motion": {
+    "delta_mean": 26.732991001564947,
+    "blank_frame_indexes": [],
+    "fps": 30,
+    "sample_count": 9
+  }
+}

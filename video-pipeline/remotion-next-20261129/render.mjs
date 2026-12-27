@@ -28,7 +28,7 @@ for (const [i, row] of sceneRows.entries()) {
 const props = {job: {...job, sceneRows}, voice};
 const entryPoint = fileURLToPath(new URL('./src/index.tsx', import.meta.url));
 const browserExecutable = process.env.REMOTION_CHROME ||
-  ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
+  [process.env.CHROME_BIN, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find(existsSync);
 const bundleDir = await mkdtemp(path.join(root, '.remotion-bundle-'));
 let browser;
 const {cancel, cancelSignal} = makeCancelSignal();

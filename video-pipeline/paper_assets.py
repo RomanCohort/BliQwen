@@ -12,6 +12,7 @@ import os
 import re
 import time
 import urllib.request
+from pathlib import Path
 
 import pymupdf
 
@@ -215,8 +216,8 @@ def _render_text_card(path, quote):
     draw.rectangle((0, 0, width - 1, height - 1), outline=(131, 153, 172), width=2)
     draw.rectangle((36, 36, 42, 120), fill=(92, 200, 232))
     font_path = None
-    for candidate in (r"C:\Windows\Fonts\segoeui.ttf",
-                      r"C:\Windows\Fonts\arial.ttf"):
+    for candidate in (Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "segoeui.ttf",
+                      Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "arial.ttf"):
         if os.path.exists(candidate):
             font_path = candidate
             break

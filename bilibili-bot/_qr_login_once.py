@@ -1,5 +1,5 @@
 import os, base64, time
-os.chdir('/opt/bilibili-ai-bot')
+os.chdir(os.environ.get('BILI_BOT_ROOT') or os.path.dirname(os.path.abspath(__file__)))
 from bili_login import BiliQrLoginManager
 import config
 

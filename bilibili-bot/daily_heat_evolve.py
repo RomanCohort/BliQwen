@@ -2,7 +2,7 @@
 """每天 22:20：把当天 B站数据摘要推到开发机，触发 CORAL 评论策略进化。
 
 读取 data/daily_review/{snapshots,report}/ 当天文件 → 生成 data_digest.json
-→ scp 到开发机 C:/dev/coral-video-heat/seed/ → 通过 SSH 调 WMI 启动 CORAL
+→ scp 到开发机 DEV_HEAT_JOB/seed/ → 通过 SSH 调 WMI 启动 CORAL
 → 记录 job 到 data/daily_review/heat_jobs.jsonl。
 """
 from __future__ import annotations
@@ -12,15 +12,18 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REV = os.path.join(ROOT, "data", "daily_review")
 SNAP = os.path.join(REV, "snapshots")
 REPORT = os.path.join(REV, "reports")
-DEV_SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-p", "2222", "dev@127.0.0.1"]
-DEV_JOB = "C:/dev/coral-video-heat"
+DEV_SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
+           "-p", os.environ.get("DEV_SSH_PORT", "2222"), os.environ.get("DEV_SSH_HOST", "dev@127.0.0.1")]
+DEV_JOB = os.environ.get("DEV_HEAT_JOB") or os.path.join(ROOT, "..", "coral-video-heat")
+CORAL_PY = os.environ.get("CORAL_PYTHON") or ""
+CORAL_BIN = os.environ.get("CORAL_BIN") or ""
 REMOTE_PS = (
     "$r=([wmiclass]'Win32_Process').Create("
-    "'C:\\Windows\\System32\\cmd.exe /c \\\"\\\"C:\\Users\\dev\\AppData\\Roaming\\uv\\tools\\coral\\Scripts\\python.exe\\\" "
-    "\\\"C:\\Users\\dev\\.local\\bin\\coral.exe\\\" start -c task.yaml run.session=local "
-    "> C:\\dev\\coral-video-heat\\run.log 2>&1\\\"', 'C:\\dev\\coral-video-heat'); "
+    "'C:\\Windows\\System32\\cmd.exe /c \\\"\\\"%s\\\" "
+    "\\\"%s\\\" start -c task.yaml run.session=local "
+    "> %s\\run.log 2>&1\\\"', '%s'); "
     "Write-Output ('rc='+$r.ReturnValue+' pid='+$r.ProcessId)"
-)
+) % (CORAL_PY, CORAL_BIN, DEV_JOB, DEV_JOB)
 
 def _load(p):
     try:

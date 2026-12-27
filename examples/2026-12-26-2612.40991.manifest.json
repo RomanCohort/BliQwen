@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-26",
+  "paper": "2612.40991",
+  "title": "EmoLoop: A Looped Vision-Language Model for Emotion Recognition and Un",
+  "source": "arXiv:2612.40991",
+  "abs_url": "https://arxiv.org/abs/2612.40991v1",
+  "video": "daily-remotion.mp4",
+  "duration": 103.339,
+  "resolution": "1280x720",
+  "engine": {
+    "renderer": "remotion",
+    "continuous_lip_sync": false,
+    "fps": 30
+  },
+  "background": {
+    "source": "krea2",
+    "path": "assets/background.png",
+    "seed": 457533139,
+    "scene": "anime illustration of a research scene for arXiv:2612.40991, concept emoloop, looped, vision-language, emotion, recognition, understanding, deepens, representation, reasoning, through, parameter-shared, internal, inspired by EmoLoop: A Looped Vision-Language Model for Emotion Recognition and Understanding, soft cinematic lighting, no text, no watermark, no logo",
+    "paper_id": "2612.40991",
+    "pdf_sha256": "bb16acbcbaaf47858d310cf382cdd3513b82ea98390e2843b576db00f7283504",
+    "bytes": 2658218,
+    "elapsed_s": 450.4,
+    "qc_attempts": [
+      {
+        "seed": 457533139,
+        "ok": true,
+        "reason": "A character is clearly depicted in a detailed room setting with no obvious defects.",
+        "qc_error": null,
+        "bytes": 2658218
+      }
+    ]
+  },
+  "director": {
+    "pass": true,
+    "issues": [],
+    "notes": "已复核，与原文一致",
+    "uncovered": []
+  },
+  "checks": {
+    "subtitle_eq_voice": true,
+    "duration_ok": true,
+    "audio_present": true,
+    "resolution_ok": true,
+    "engine_ok": true,
+    "motion_ok": true
+  },
+  "alignment": {
+    "lang": "zh",
+    "backend": "gpt-sovits",
+    "aligner": "faster-whisper",
+    "similarity": [
+      1,
+      0.978,
+      0.88,
+      0.961,
+      1,
+      0.955,
+      0.951,
+      0.935,
+      0.876,
+      0.854
+    ],
+    "staticCaptions": [],
+    "skippedAnchors": []
+  },
+  "review_frames": {
+    "s01": 117,
+    "s05": 1377,
+    "s10": 2940
+  },
+  "published": false,
+  "motion": {
+    "delta_mean": 51.017344447342495,
+    "blank_frame_indexes": [],
+    "fps": 30,
+    "sample_count": 10
+  }
+}

@@ -36,6 +36,7 @@ from datetime import date
 import image_qc
 import manifest_io
 import paper_assets_docling as paper_assets
+import paths
 from validation import (
     RenderValidationError,
     load_render_manifest,
@@ -43,8 +44,8 @@ from validation import (
     validate_bounds,
 )
 
-ROOT = r"C:\qwen-api\daily-video"
-DAILY = r"/opt/arxiv-push/daily.json"          # 由调用方先同步到 ROOT\paper.json
+ROOT = str(paths.ROOT)
+DAILY = paths.ARXIV_DAILY_FILE          # 由调用方先同步到 ROOT\paper.json
 PAPER = os.path.join(ROOT, "paper.json")
 PLAN = os.path.join(ROOT, "plan.json")
 FIGDIR = os.path.join(ROOT, "figs")
@@ -53,9 +54,9 @@ MANIFEST = os.path.join(OUTDIR, "manifest.json")
 MANIFEST_HISTORY = os.path.join(OUTDIR, "manifest-history")
 FFMPEG = os.path.join(ROOT, "node_modules", "@ffmpeg-installer", "win32-x64", "ffmpeg.exe")
 FFPROBE = None  # 若无 ffprobe，用 ffmpeg -i 解析
-NODE = r"C:\Program Files\nodejs\node.exe"
+NODE = paths.NODE
 BUILD = os.path.join(ROOT, "build.js")
-OCCAMY_DB = r"C:\qwen-api\data\qwen-api.db"
+OCCAMY_DB = paths.OCCAMY_DB
 OCCAMY_URL = "http://127.0.0.1:8091/v1/chat/completions"
 OCCAMY_MODEL = "occamy"        # 8091 Strata 直接服务，支持 image_url；网关 8001 当前只挂 qwen4
 MAX_ROUNDS = 5
@@ -435,7 +436,7 @@ def write_incident_snapshot(run_dir, prompt_id, t0, attempts, reason):
     except Exception as exc:
         snapshot["comfy_history_error"] = str(exc)[:200]
     try:
-        compat = "C:/MOSS-sdcpp/compat-events.jsonl"
+        compat = paths.COMPAT_EVENTS_FILE
         if os.path.isfile(compat):
             with io.open(compat, encoding="utf-8", errors="replace") as f:
                 lines = f.readlines()

@@ -5,6 +5,7 @@
 Reuses the same node sender and lock file that run_daily.py writes, without
 re-running the pipeline. Safe to re-run: exits early when the lock exists.
 """
+import paths
 import io
 import json
 import os
@@ -13,7 +14,7 @@ import subprocess
 import sys
 from datetime import date, datetime
 
-ROOT = r"C:\qwen-api\daily-video"
+ROOT = str(paths.ROOT)
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 
@@ -63,7 +64,7 @@ def main():
         f.write("视频路径：%s\n" % video)
     log("choices -> %s" % choices)
 
-    node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    node = shutil.which("node") or paths.NODE
     r = subprocess.run(
         [node, os.path.join(ROOT, "send_wechat_video.mjs"), video,
          "--send-path", "--path-file", choices],

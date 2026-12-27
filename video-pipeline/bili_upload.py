@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """B 站 Web 上传：preupload -> 分片 PUT -> 输出 filename。
 Python 3.6 兼容，只用 stdlib。不提交稿件（提交由独立步骤完成）。
-凭据从 /opt/bilibili-ai-bot/cookies.txt 读，不落盘、不打印。
+凭据从项目根目录 cookies.txt 读，不落盘、不打印。
 """
 import hashlib
 import json
@@ -15,7 +15,9 @@ import urllib.parse
 import urllib.request
 
 VIDEO = None   # 运行时从 out/manifest.json 读
-COOKIES = r"C:\qwen-api\daily-video\cookies.txt"
+import paths
+
+COOKIES = str(paths.ROOT / "cookies.txt")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
@@ -51,9 +53,9 @@ def req(method, url, data=None, headers=None, timeout=60):
 def main():
     global VIDEO
     if VIDEO is None:
-        mf = r"C:\qwen-api\daily-video\out\manifest.json"
+        mf = str(paths.ROOT / "out" / "manifest.json")
         m = json.load(io.open(mf, encoding="utf-8"))
-        VIDEO = os.path.join(r"C:\qwen-api\daily-video\out", m["video"])
+        VIDEO = os.path.join(str(paths.ROOT / "out"), m["video"])
     size = os.path.getsize(VIDEO)
     name = os.path.basename(VIDEO)
     print("video %s size=%d" % (name, size), flush=True)

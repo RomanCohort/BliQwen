@@ -6,11 +6,12 @@ WeChat delivery is deliberately disabled: the iLink bot behind
 character_chat is a personal conversation channel, not an operations
 alerter. Failure notices stay in logs/notify-failures.log; run_daily.py
 still sends the operational alert by email."""
+import paths
 import io
 import os
 from datetime import datetime
 
-ROOT = r"C:\qwen-api\daily-video"
+ROOT = str(paths.ROOT)
 LOG_DIR = os.path.join(ROOT, "logs")
 MAX_BODY = 1500
 

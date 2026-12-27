@@ -13,9 +13,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-COOKIES = r"C:\qwen-api\daily-video\cookies.txt"
-COVER = r"C:\qwen-api\daily-video\cbd_cover.jpg"
-MANIFEST_SRC = r"C:\qwen-api\daily-video\out\manifest.json"
+import paths
+
+COOKIES = str(paths.ROOT / "cookies.txt")
+COVER = str(paths.ROOT / "cbd_cover.jpg")
+MANIFEST_SRC = str(paths.ROOT / "out" / "manifest.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 
 
